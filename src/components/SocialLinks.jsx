@@ -112,7 +112,7 @@ const SocialLinks = () => {
         className="text-xl font-semibold text-white mb-6 flex items-center gap-2"
         data-aos="fade-down" 
       >
-        <span className="inline-block w-8 h-1 bg-indigo-500 rounded-full"></span>
+        <span className="inline-block w-8 h-1 bg-[#088395] rounded-full"></span>
         Connect With Me
       </h3>
 
@@ -156,7 +156,7 @@ const SocialLinks = () => {
               <span className="text-lg font-bold pt-[0.2rem] text-gray-200 tracking-tight leading-none group-hover:text-white transition-colors duration-300">
                 {linkedIn.displayName}
               </span>
-              <span className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
+              <span className="text-sm text-[#b7c6c4] group-hover:text-[#d7deda] transition-colors duration-300">
                 {linkedIn.subText}
               </span>
             </div>
@@ -164,7 +164,7 @@ const SocialLinks = () => {
 
           {/* External Link */}
           <ExternalLink
-            className="relative w-5 h-5 text-gray-500 group-hover:text-white
+            className="relative w-5 h-5 text-[#93aaa8] group-hover:text-white
                        opacity-0 group-hover:opacity-100 transition-all duration-300
                        transform group-hover:translate-x-0 -translate-x-1"
           />
@@ -216,13 +216,13 @@ const SocialLinks = () => {
                 <span className="text-sm font-bold text-gray-200 group-hover:text-white transition-colors duration-300">
                   {link.displayName}
                 </span>
-                <span className="text-xs text-gray-400 truncate group-hover:text-gray-300 transition-colors duration-300">
+                <span className="text-xs text-[#b7c6c4] truncate group-hover:text-[#d7deda] transition-colors duration-300">
                   {link.subText}
                 </span>
               </div>
 
               <ExternalLink
-                className="w-4 h-4 text-gray-500 group-hover:text-white ml-auto
+                className="w-4 h-4 text-[#93aaa8] group-hover:text-white ml-auto
                                        opacity-0 group-hover:opacity-100 transition-all duration-300
                                        transform group-hover:translate-x-0 -translate-x-2"
               />
@@ -275,13 +275,13 @@ const SocialLinks = () => {
                 <span className="text-sm font-bold text-gray-200 group-hover:text-white transition-colors duration-300">
                   {link.displayName}
                 </span>
-                <span className="text-xs text-gray-400 truncate group-hover:text-gray-300 transition-colors duration-300">
+                <span className="text-xs text-[#b7c6c4] truncate group-hover:text-[#d7deda] transition-colors duration-300">
                   {link.subText}
                 </span>
               </div>
 
               <ExternalLink
-                className="w-4 h-4 text-gray-500 group-hover:text-white ml-auto
+                className="w-4 h-4 text-[#93aaa8] group-hover:text-white ml-auto
                                        opacity-0 group-hover:opacity-100 transition-all duration-300
                                        transform group-hover:translate-x-0 -translate-x-2"
               />
@@ -301,3 +301,4 @@ const SocialLinks = () => {
 };
 
 export default SocialLinks;
+
