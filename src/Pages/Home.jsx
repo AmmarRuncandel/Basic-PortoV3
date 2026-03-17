@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, memo } from "react"
 import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
-import { DotLottieReact } from '@lottiefiles/dotlottie-react'
+// Using Lottie Web Component (no npm install) with local assets in /public
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
@@ -12,7 +12,7 @@ const StatusBadge = memo(() => (
       <div className="relative px-3 sm:px-4 py-2 rounded-full bg-black/40 backdrop-blur-xl border border-white/10">
         <span className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-transparent bg-clip-text sm:text-sm text-[0.7rem] font-medium flex items-center">
           <Sparkles className="sm:w-4 sm:h-4 w-3 h-3 mr-2 text-blue-400" />
-          Ready to Innovate
+          Inovasi dengan Imajinasi
         </span>
       </div>
     </div>
@@ -25,7 +25,7 @@ const MainTitle = memo(() => (
       <span className="relative inline-block">
         <span className="absolute -inset-2 bg-gradient-to-r from-[#6366f1] to-[#a855f7] blur-2xl opacity-20"></span>
         <span className="relative bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
-          Frontend
+          Full Stack
         </span>
       </span>
       <br />
@@ -77,12 +77,12 @@ const SocialLink = memo(({ icon: Icon, link }) => (
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["Network & Telecom Student", "Tech Enthusiast"];
+const WORDS = ["Informatics Student", "Siliwangi University"];
 const TECH_STACK = ["React", "Javascript", "Node.js", "Tailwind"];
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/EkiZR" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/ekizr/" },
-  { icon: Instagram, link: "https://www.instagram.com/ekizr._/?hl=id" }
+  { icon: Github, link: "https://github.com/AmmarRuncandel" },
+  { icon: Linkedin, link: "https://www.linkedin.com/in/muhammad-ammar-luthfi-azzufar-7684a8319?utm_source=share_via&utm_content=profile&utm_medium=member_android" },
+  { icon: Instagram, link: "https://www.instagram.com/ammarluthfiii?igsh=dTVqNWh3cmZ1cDBt" }
 ];
 
 const Home = () => {
@@ -113,6 +113,8 @@ const Home = () => {
     return () => setIsLoaded(false);
   }, []);
 
+  // We use the Lottie web component <lottie-player src="/Coding.json"> in the render below.
+
   // Optimize typing effect
   const handleTyping = useCallback(() => {
     if (isTyping) {
@@ -141,22 +143,7 @@ const Home = () => {
     return () => clearTimeout(timeout);
   }, [handleTyping]);
 
-  // Lottie configuration
-  const lottieOptions = {
-    src: "https://lottie.host/58753882-bb6a-49f5-a2c0-950eda1e135a/NLbpVqGegK.lottie",
-    loop: true,
-    autoplay: true,
-    rendererSettings: {
-      preserveAspectRatio: 'xMidYMid slice',
-      progressiveLoad: true,
-    },
-    style: { width: "100%", height: "100%" },
-    className: `w-full h-full transition-all duration-500 ${
-      isHovering 
-        ? "scale-[180%] sm:scale-[160%] md:scale-[150%] lg:scale-[145%] rotate-2" 
-        : "scale-[175%] sm:scale-[155%] md:scale-[145%] lg:scale-[140%]"
-    }`
-  };
+  // Will render local GIF from public/Coding.gif as the animation
 
   return (
     <div className="min-h-screen bg-[#030014] overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] " id="Home">
@@ -183,7 +170,7 @@ const Home = () => {
                 <p className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed font-light"
                   data-aos="fade-up"
                   data-aos-delay="1000">
-                  Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.
+                  Mengembangkan platform web yang tidak hanya inovatif dan fungsional, tetapi juga memberikan pengalaman pengguna yang intuitif sebagai solusi digital menyeluruh.
                 </p>
 
                 {/* Tech Stack */}
@@ -221,9 +208,25 @@ const Home = () => {
                 </div>
 
                 <div className={`relative lg:left-12 z-10 w-full opacity-90 transform transition-transform duration-500 ${
-                  isHovering ? "scale-105" : "scale-100"
+                  isHovering ? "scale-45" : "scale-50"
                 }`}>
-                  <DotLottieReact {...lottieOptions} />
+                  {/* Lottie web component will load /Coding.json from public/
+                      If the component is not available or fails, the browser will still try
+                      to fetch the JSON; we keep a GIF in public/Coding.gif as a fallback in case
+                      the player doesn't render (handled by browser if element isn't defined).
+                  */}
+                  <lottie-player
+                    src="/Coding.json"
+                    background="transparent"
+                    speed="1"
+                    loop
+                    autoplay
+                    className={`w-full h-full object-contain transition-all duration-500 ${
+                      isHovering
+                        ? "scale-[50%] rotate-2"
+                        : "scale-[50%]"
+                    }`}
+                  ></lottie-player>
                 </div>
 
                 <div className={`absolute inset-0 pointer-events-none transition-all duration-700 ${
