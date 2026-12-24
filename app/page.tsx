@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUpRight, CodeXml, Globe, Laptop, Mail, Smartphone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Certificates } from "@/components/Certificates";
@@ -7,10 +8,12 @@ import { Header } from "@/components/Header";
 import { IslandMap } from "@/components/IslandMap";
 import { ProjectIndex } from "@/components/ProjectIndex";
 import { Typewriter } from "@/components/Typewriter";
-import { facts, journey, profile, socials } from "@/data/profile";
+import { facts, journey, profile, services, socials, workstation } from "@/data/profile";
 import { featured, type Project } from "@/data/projects";
 
 const builds = ["aplikasi web", "aplikasi mobile", "sistem pakar", "visualisasi 3D"] as const;
+
+const serviceIcons = { system: CodeXml, mobile: Smartphone, web: Globe };
 
 /** Lebar kolom tiap proyek pilihan; yang pertama tampil penuh. */
 const spans = ["lg:col-span-12", "lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7", "lg:col-span-12"];
@@ -48,7 +51,7 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
             Detail proyek
           </Link>
           <a href={project.demo} target="_blank" rel="noopener" className="link" aria-label={`Buka situs ${project.name}`}>
-            Buka situs
+            Buka situs <ArrowUpRight className="icon inline" aria-hidden="true" />
           </a>
         </p>
       </div>
@@ -78,20 +81,22 @@ export default function Home() {
             </p>
             <div className="pointer-events-auto mt-6 flex w-fit flex-wrap gap-3">
               <a href="#proyek" className="btn btn-solid">
+                <ArrowDown className="icon" aria-hidden="true" />
                 Lihat proyek
               </a>
               <a href="#kontak" className="btn btn-quiet">
+                <Mail className="icon" aria-hidden="true" />
                 Hubungi saya
               </a>
             </div>
           </div>
         </section>
 
-        <section aria-label="Ringkasan" className="bg-ink text-paper">
+        <section aria-label="Ringkasan" className="bg-deep text-foam">
           <dl className="shell grid gap-x-10 gap-y-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map((f) => (
               <div key={f.term}>
-                <dt className="text-water">{f.term}</dt>
+                <dt className="text-mist">{f.term}</dt>
                 <dd className="mt-1 text-lg leading-snug">{f.detail}</dd>
               </div>
             ))}
@@ -106,6 +111,22 @@ export default function Home() {
               <FeaturedProject key={p.slug} project={p} index={i} />
             ))}
           </div>
+        </section>
+
+        <section className="shell pb-20 lg:pb-28">
+          <h2 className="section-title">Yang saya kerjakan</h2>
+          <ul className="mt-10 grid gap-10 md:grid-cols-3">
+            {services.map((s) => {
+              const Icon = serviceIcons[s.id];
+              return (
+                <li key={s.id}>
+                  <Icon className="size-8 text-route" strokeWidth={1.5} aria-hidden="true" />
+                  <h3 className="mt-4 text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-2 max-w-[44ch]">{s.detail}</p>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section id="keahlian" className="bg-shoal py-20 lg:py-28">
@@ -143,7 +164,25 @@ export default function Home() {
           <Certificates />
         </section>
 
-        <section id="kontak" className="bg-ink py-20 text-paper lg:py-28">
+        <section className="shell grid gap-6 pb-20 lg:grid-cols-[21rem_1fr] lg:gap-20 lg:pb-28">
+          <h2 className="section-title">Perangkat kerja</h2>
+          <div>
+            <h3 className="flex items-center gap-3 text-xl font-semibold">
+              <Laptop className="size-7 text-route" strokeWidth={1.5} aria-hidden="true" />
+              {workstation.name}
+            </h3>
+            <dl className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+              {workstation.specs.map((s) => (
+                <div key={s.term}>
+                  <dt className="text-muted">{s.term}</dt>
+                  <dd>{s.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        <section id="kontak" className="bg-deep py-20 text-foam lg:py-28">
           <div className="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
               <h2 className="section-title">Mari bicara</h2>
@@ -152,21 +191,21 @@ export default function Home() {
               </p>
               <ul className="mt-8 space-y-4 text-lg">
                 <li>
-                  <span className="block text-base text-water">Email</span>
-                  <a href={`mailto:${profile.email}`} className="link hover:text-land">
+                  <span className="block text-base text-mist">Email</span>
+                  <a href={`mailto:${profile.email}`} className="link hover:text-mist">
                     {profile.email}
                   </a>
                 </li>
                 <li>
-                  <span className="block text-base text-water">WhatsApp</span>
-                  <a href={profile.whatsapp} target="_blank" rel="noopener" className="link hover:text-land">
+                  <span className="block text-base text-mist">WhatsApp</span>
+                  <a href={profile.whatsapp} target="_blank" rel="noopener" className="link hover:text-mist">
                     {profile.phone}
                   </a>
                 </li>
                 {socials.slice(0, 2).map((s) => (
                   <li key={s.label}>
-                    <span className="block text-base text-water">{s.label}</span>
-                    <a href={s.href} target="_blank" rel="noopener" className="link hover:text-land">
+                    <span className="block text-base text-mist">{s.label}</span>
+                    <a href={s.href} target="_blank" rel="noopener" className="link hover:text-mist">
                       {s.handle}
                     </a>
                   </li>

@@ -73,12 +73,48 @@ export const journey = [
     detail: "Perkiraan lulus 2028. IPK 3,83 dari 4,00; IP semester naik dari 3,65 di semester 1 menjadi 3,92 di semester 5.",
   },
   {
+    period: "2018 – 2024",
+    title: "SMP dan SMA",
+    place: "SMP 2 dan SMA 2",
+    detail: "SMP pada 2018 – 2021, dilanjutkan SMA pada 2021 – 2024.",
+  },
+  {
     period: "2024",
     title: "Asisten Perpustakaan",
     place: "SMPN 1 Tasikmalaya",
     detail: "Menata buku pelajaran yang dikembalikan dan membagikan buku baru dari kementerian.",
   },
 ] as const;
+
+/** Dari portofolio versi sebelumnya. */
+export const services = [
+  {
+    id: "system",
+    title: "Perancangan perangkat lunak",
+    detail:
+      "Memecah masalah yang rumit menjadi arsitektur sistem yang jelas, dengan logika dan efisiensi sebagai pertimbangan utama.",
+  },
+  {
+    id: "mobile",
+    title: "Aplikasi mobile",
+    detail: "Membangun aplikasi Android dan iOS dari satu basis kode Flutter, dari rancangan sampai siap dipakai.",
+  },
+  {
+    id: "web",
+    title: "Pengembangan web",
+    detail: "Membuat situs yang cepat, responsif, dan mudah dipakai dengan React dan Next.js.",
+  },
+] as const;
+
+export const workstation = {
+  name: "Lenovo LOQ 15",
+  specs: [
+    { term: "Prosesor", detail: "Intel Core i5 seri HX generasi ke-13" },
+    { term: "Grafis", detail: "NVIDIA GeForce RTX 3050 Laptop, 6 GB" },
+    { term: "Layar", detail: "15,6 inci FHD IPS, 144 Hz, 100% sRGB" },
+    { term: "Memori dan penyimpanan", detail: "DDR5 dan SSD NVMe PCIe Gen 4" },
+  ],
+} as const;
 
 export const languages = ["Indonesia (penutur asli)", "Inggris (membaca dan menulis teknis)"];
 

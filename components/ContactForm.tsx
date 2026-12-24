@@ -1,5 +1,6 @@
 "use client";
 
+import { Send } from "lucide-react";
 import { useState } from "react";
 import { profile } from "@/data/profile";
 
@@ -52,6 +53,7 @@ export function ContactForm() {
         <textarea name="message" required rows={5} className="field resize-y" />
       </label>
       <button type="submit" disabled={status === "sending"} className="btn btn-solid justify-self-start">
+        <Send className="icon" aria-hidden="true" />
         {status === "sending" ? "Mengirim…" : "Kirim pesan"}
       </button>
       <p role="status" className="min-h-6">

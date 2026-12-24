@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { otherTools, projects, skillGroups } from "@/data/projects";
@@ -78,12 +79,12 @@ export function ProjectIndex() {
                     <span className="tabular-nums text-muted">{p.year}</span>
                     {p.demo && (
                       <a href={p.demo} target="_blank" rel="noopener" className="link" aria-label={`Demo ${p.name}`}>
-                        Demo
+                        Demo <ArrowUpRight className="icon inline" aria-hidden="true" />
                       </a>
                     )}
                     {p.repo && (
                       <a href={p.repo} target="_blank" rel="noopener" className="link" aria-label={`Kode ${p.name}`}>
-                        Kode
+                        Kode <ArrowUpRight className="icon inline" aria-hidden="true" />
                       </a>
                     )}
                   </div>

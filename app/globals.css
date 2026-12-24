@@ -8,17 +8,40 @@
   --color-muted: #4a5b74;
   --color-route: #c4146a;
   --color-land: #f6e5b8;
+  /* Latar gelap di kedua mode, dengan teks terangnya. */
+  --color-deep: #15233b;
+  --color-foam: #fafcfd;
+  --color-mist: #c8dfee;
 
   --font-sans: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-italiana), Didot, "Times New Roman", serif;
 }
 
+/* Mode malam: palet peta laut untuk navigasi malam hari. */
+@media not print {
+  [data-theme="dark"] {
+    --color-water: #13293f;
+    --color-shoal: #142234;
+    --color-paper: #0d1826;
+    --color-ink: #e6edf4;
+    --color-muted: #a3b4c6;
+    --color-route: #ff6aa9;
+    --color-land: #6b5a2c;
+    --color-deep: #08111c;
+    color-scheme: dark;
+  }
+}
+
 @layer base {
   html {
+    scrollbar-width: none;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     background: var(--color-paper);
     color: var(--color-ink);
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
   body {
     font-size: 1.0625rem;
@@ -59,8 +82,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0.55rem 1.25rem 0.4rem;
+    padding: 0.55rem 1.1rem 0.4rem;
     border-radius: 999px;
     font-weight: 600;
     transition: background-color 0.2s, color 0.2s;
@@ -78,6 +102,13 @@
   .btn-quiet:hover {
     background: var(--color-ink);
     color: var(--color-paper);
+  }
+  /* Overpass duduk sedikit rendah; ikon disejajarkan dengan hurufnya. */
+  .icon {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+    transform: translateY(-0.08em);
   }
   .link {
     font-weight: 600;
@@ -125,6 +156,17 @@
   50% {
     opacity: 0;
   }
+}
+
+.theme-switching *,
+.theme-switching ::before,
+.theme-switching ::after {
+  transition: none !important;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 dialog::backdrop {

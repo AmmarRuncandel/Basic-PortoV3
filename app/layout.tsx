@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Italiana, Overpass } from "next/font/google";
 import { profile, siteUrl, socials } from "@/data/profile";
 import { ClearLegacyCache } from "@/components/ClearLegacyCache";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const overpass = Overpass({ subsets: ["latin"], variable: "--font-overpass" });
@@ -25,7 +26,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#c8dfee" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafcfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1826" },
+  ],
+};
 
 const person = {
   "@context": "https://schema.org",
@@ -40,7 +46,10 @@ const person = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${overpass.variable} ${italiana.variable}`} data-scroll-behavior="smooth">
+    <html lang="id" className={`${overpass.variable} ${italiana.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">
         <a
           href="#isi"

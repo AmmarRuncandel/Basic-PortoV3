@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowLeft, ArrowRight, ArrowUpRight, CodeXml } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,10 +37,12 @@ export default async function ProjectPage({ params }: Props) {
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener" className="btn btn-solid">
                   Buka situs
+                  <ArrowUpRight className="icon" aria-hidden="true" />
                 </a>
               )}
               {project.repo && (
                 <a href={project.repo} target="_blank" rel="noopener" className="btn btn-quiet">
+                  <CodeXml className="icon" aria-hidden="true" />
                   Lihat kode
                 </a>
               )}
@@ -91,10 +94,12 @@ export default async function ProjectPage({ params }: Props) {
           </div>
           <nav aria-label="Proyek lain" className="flex flex-wrap justify-between gap-4 pb-20">
             <Link href="/#proyek" className="link">
+              <ArrowLeft className="icon mr-1.5 inline" aria-hidden="true" />
               Kembali ke daftar proyek
             </Link>
             <Link href={`/proyek/${next.slug}`} className="link">
               Berikutnya: {next.name}
+              <ArrowRight className="icon ml-1.5 inline" aria-hidden="true" />
             </Link>
           </nav>
         </div>

@@ -26,6 +26,7 @@ export type RouteStats = { visited: number; total: number };
 export type IslandScene = {
   randomGoal: () => void;
   setActive: (active: boolean) => void;
+  setTheme: (dark: boolean) => void;
   dispose: () => void;
 };
 
@@ -39,7 +40,7 @@ const clamp = (t: number) => Math.max(0, Math.min(1, t));
 
 export function createIslandScene(
   canvas: HTMLCanvasElement,
-  options: { reducedMotion: boolean; onRoute: (stats: RouteStats) => void },
+  options: { reducedMotion: boolean; dark: boolean; onRoute: (stats: RouteStats) => void },
 ): IslandScene {
   const { reducedMotion, onRoute } = options;
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -63,8 +64,10 @@ export function createIslandScene(
   }
   terrain.setAttribute("aHeight", new BufferAttribute(heights, 1));
   terrain.computeVertexNormals();
+  const night = { value: 0 };
   const terrainMaterial = new ShaderMaterial({
     transparent: true,
+    uniforms: { uNight: night },
     vertexShader: /* glsl */ `
       attribute float aHeight;
       varying float vHeight;
@@ -75,6 +78,7 @@ export function createIslandScene(
         gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: /* glsl */ `
+      uniform float uNight;
       varying float vHeight;
       varying vec3 vNormal;
       float contour(float v, float width) {
@@ -82,19 +86,19 @@ export function createIslandScene(
         return 1.0 - smoothstep(width - 0.5, width + 0.5, d);
       }
       void main() {
-        vec3 ink = vec3(0.082, 0.137, 0.231);
+        vec3 ink = mix(vec3(0.082, 0.137, 0.231), vec3(0.60, 0.72, 0.82), uNight);
         if (vHeight < 0.0) {
           float depth = -vHeight;
           float band = floor(depth / 0.55);
-          vec3 shallow = vec3(0.925, 0.965, 0.980);
-          vec3 water = vec3(0.784, 0.875, 0.933);
+          vec3 shallow = mix(vec3(0.925, 0.965, 0.980), vec3(0.145, 0.300, 0.420), uNight);
+          vec3 water = mix(vec3(0.784, 0.875, 0.933), vec3(0.075, 0.161, 0.247), uNight);
           vec3 color = mix(shallow, water, clamp(band / 4.0, 0.0, 1.0));
           color = mix(color, ink, contour(depth / 0.55, 0.6) * 0.16);
           gl_FragColor = vec4(color, 1.0 - smoothstep(2.0, 2.7, depth));
           return;
         }
-        vec3 low = vec3(0.965, 0.898, 0.722);
-        vec3 high = vec3(0.780, 0.784, 0.560);
+        vec3 low = mix(vec3(0.965, 0.898, 0.722), vec3(0.560, 0.500, 0.350), uNight);
+        vec3 high = mix(vec3(0.780, 0.784, 0.560), vec3(0.330, 0.420, 0.330), uNight);
         vec3 color = mix(low, high, smoothstep(0.25, 1.35, vHeight));
         float light = dot(normalize(vNormal), normalize(vec3(-0.55, 0.75, -0.35)));
         color *= 0.70 + 0.42 * light;
@@ -136,7 +140,7 @@ export function createIslandScene(
   const dotMaterial = new ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uSearch: { value: 0 }, uScale: { value: 1 } },
+    uniforms: { uSearch: { value: 0 }, uScale: { value: 1 }, uNight: night },
     vertexShader: /* glsl */ `
       attribute float aVisit;
       uniform float uSearch;
@@ -151,11 +155,15 @@ export function createIslandScene(
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: /* glsl */ `
+      uniform float uNight;
       varying float vOn;
       void main() {
         float d = length(gl_PointCoord - 0.5);
         float alpha = 1.0 - smoothstep(0.42, 0.5, d);
-        vec3 color = mix(vec3(0.082, 0.137, 0.231), vec3(0.769, 0.078, 0.416), vOn);
+        vec3 color = mix(
+          mix(vec3(0.082, 0.137, 0.231), vec3(0.902, 0.929, 0.957), uNight),
+          mix(vec3(0.769, 0.078, 0.416), vec3(1.0, 0.416, 0.663), uNight),
+          vOn);
         gl_FragColor = vec4(color, alpha * mix(0.6, 0.95, vOn));
       }`,
   });
@@ -334,7 +342,18 @@ export function createIslandScene(
   plan(reducedMotion ? 0 : INTRO + 0.4);
   if (reducedMotion) renderOnce();
 
+  const setTheme = (dark: boolean) => {
+    night.value = dark ? 1 : 0;
+    roadMaterial.color.set(dark ? "#e6edf4" : "#15233b");
+    inkMaterial.color.set(dark ? "#e6edf4" : "#15233b");
+    routeMaterial.color.set(dark ? "#ff6aa9" : "#c4146a");
+    // Digambar saat itu juga agar kanvas berganti serempak dengan halaman.
+    renderOnce();
+  };
+  setTheme(options.dark);
+
   return {
+    setTheme,
     randomGoal: () => {
       autoLeft = 0;
       pickRandomGoal();

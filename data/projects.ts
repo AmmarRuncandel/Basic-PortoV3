@@ -405,6 +405,7 @@ export const skillGroups = [
 export const otherTools = [
   "Laravel",
   "PHP",
+  "Java",
   "PostgreSQL",
   "jaringan MikroTik",
   "Proxmox",

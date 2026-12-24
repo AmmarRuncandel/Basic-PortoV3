@@ -1,6 +1,6 @@
 # Portofolio Ammar Luthfi Azzufar
 
-Situs portofolio statis dengan Next.js, TypeScript, Tailwind CSS, Three.js, dan Motion. Tidak memakai basis data.
+Situs portofolio statis dengan Next.js, TypeScript, Tailwind CSS, Three.js, Framer Motion, dan Lucide. Tidak memakai basis data.
 
 Hero-nya adalah pulau 3D berbentuk huruf A. Algoritma A* benar-benar berjalan di atasnya untuk mencari rute ke titik yang diklik pengunjung.
 

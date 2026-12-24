@@ -1,6 +1,8 @@
 "use client";
 
+import { Shuffle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { getTheme, onThemeChange } from "@/lib/theme";
 import type { IslandScene, RouteStats } from "./island-scene";
 
 export function IslandMap() {
@@ -13,6 +15,7 @@ export function IslandMap() {
     if (!element) return;
     let cancelled = false;
     let inView = true;
+    const stopTheme = onThemeChange(() => scene.current?.setTheme(getTheme() === "dark"));
     const sync = () => scene.current?.setActive(inView && !document.hidden);
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
@@ -25,6 +28,7 @@ export function IslandMap() {
         if (cancelled) return;
         scene.current = createIslandScene(element, {
           reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+          dark: getTheme() === "dark",
           onRoute: setStats,
         });
         element.dataset.ready = "true";
@@ -38,6 +42,7 @@ export function IslandMap() {
 
     return () => {
       cancelled = true;
+      stopTheme();
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
       scene.current?.dispose();
@@ -63,6 +68,7 @@ export function IslandMap() {
             titik untuk rute ini.
           </p>
           <button type="button" onClick={() => scene.current?.randomGoal()} className="btn btn-quiet shrink-0">
+            <Shuffle className="icon" aria-hidden="true" />
             Acak tujuan
           </button>
         </div>
