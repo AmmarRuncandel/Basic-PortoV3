@@ -54,7 +54,7 @@ export function IslandMap() {
     <>
       <canvas
         ref={canvas}
-        className="absolute inset-0 size-full cursor-crosshair opacity-0 transition-opacity duration-700 data-ready:opacity-100"
+        className="absolute inset-0 size-full cursor-crosshair mask-b-from-82% mask-b-to-100% opacity-0 transition-opacity duration-700 data-ready:opacity-100"
         role="img"
         aria-label="Peta 3D pulau berbentuk huruf A dengan rute yang dicari oleh algoritma A*"
       />

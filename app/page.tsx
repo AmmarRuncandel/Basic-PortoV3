@@ -92,18 +92,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-label="Ringkasan" className="bg-deep text-foam">
-          <dl className="shell grid gap-x-10 gap-y-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <section aria-label="Ringkasan" className="bg-linear-to-b from-water to-paper">
+          <dl className="shell grid gap-x-10 gap-y-6 pb-16 pt-10 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map((f) => (
               <div key={f.term}>
-                <dt className="text-mist">{f.term}</dt>
-                <dd className="mt-1 text-lg leading-snug">{f.detail}</dd>
+                <dt className="text-muted">{f.term}</dt>
+                <dd className="mt-1 text-lg font-semibold leading-snug">{f.detail}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section id="proyek" className="shell py-20 lg:py-28">
+        <section id="proyek" className="shell pb-20 pt-10 lg:pb-28 lg:pt-14">
           <h2 className="section-title">Proyek pilihan</h2>
           <p className="mt-4 max-w-[56ch] text-lg">Enam proyek yang bisa langsung dicoba di browser.</p>
           <div className="mt-12 grid gap-x-10 gap-y-16 lg:grid-cols-12 lg:gap-y-20">
